@@ -10,18 +10,19 @@ const app = express();
 const server = http.createServer(app);
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+const CORS_ORIGIN = process.env.NODE_ENV === 'production' ? FRONTEND_URL : '*';
 const PORT = process.env.PORT || 3001;
 const DAILY_API_KEY = process.env.DAILY_API_KEY;
 const DAILY_API_BASE = 'https://api.daily.co/v1';
 
-app.use(cors({ origin: FRONTEND_URL, credentials: true }));
+app.use(cors({ origin: CORS_ORIGIN, credentials: true }));
 app.use(express.json());
 
 // Serve built frontend in production
 app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 const io = new Server(server, {
-  cors: { origin: FRONTEND_URL, methods: ['GET', 'POST'] },
+  cors: { origin: CORS_ORIGIN, methods: ['GET', 'POST'] },
 });
 
 // Matchmaking queue: [{ socketId, intention }]
