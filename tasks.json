@@ -1,0 +1,32 @@
+[
+  {
+    "content": "[setup-1] Scaffold monorepo: backend (Express+Socket.io) + frontend (React+Vite+Tailwind)",
+    "id": "1",
+    "status": "completed"
+  },
+  {
+    "content": "[backend-1] Build matchmaking queue + Daily.co room creation API",
+    "id": "2",
+    "status": "completed"
+  },
+  {
+    "content": "[frontend-1] Landing page + waiting room UI",
+    "id": "3",
+    "status": "completed"
+  },
+  {
+    "content": "[frontend-2] Focus room: Daily.co embed + intention setter + session timer",
+    "id": "4",
+    "status": "completed"
+  },
+  {
+    "content": "[deploy-1] Dockerize + Railway config + start scripts",
+    "id": "5",
+    "status": "completed"
+  },
+  {
+    "content": "[verify-1] Smoke test full flow locally",
+    "id": "6",
+    "status": "completed"
+  }
+]
